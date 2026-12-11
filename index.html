@@ -2681,16 +2681,34 @@ function buildSlidesList() {
     message: appState.heroMessageText
   });
 
-  // 2. Alunos: mantém as fotos e caricaturas já cadastradas.
+// 2. Alunos: mantém as fotos e caricaturas já cadastradas.
   sortStudentsAlphabetically();
+
+  const nomesCorrigidos = {
+    "mariana": "Mariane Vitória",
+    "mariano": "Marianna Júlia",
+    "joao-a": "João Arthur"
+  };
+
   appState.students.forEach((st, index) => {
+    const nomeExibido = nomesCorrigidos[getPhotoSlug(st.name)] || st.name;
+
     slides.push({
       type: "student",
       badge: `2. Alunos em Ordem Alfabética (${index + 1} de ${appState.students.length})`,
-      name: st.name,
-      photoUrl: st.photoUrl || createSvgPlaceholder(st.name, "", "#0284c7", "#1e3a8a", "📷"),
-      caricatureUrl: st.caricatureUrl || createSvgPlaceholder(st.name, "", "#7c3aed", "#312e81", "🎨")
+      name: nomeExibido,
+      photoUrl: st.photoUrl || createSvgPlaceholder(nomeExibido, "", "#0284c7", "#1e3a8a", "📷"),
+      caricatureUrl: st.caricatureUrl || createSvgPlaceholder(nomeExibido, "", "#7c3aed", "#312e81", "🎨")
     });
+  });
+
+  // Slide da professora, após os alunos e antes dos eventos.
+  slides.push({
+    type: "student",
+    badge: "Professora • Wiviani Simonaci",
+    name: "Wiviani Simonaci (Professora)",
+    photoUrl: "https://tuwgtclsbuofzxuhgqmv.supabase.co/storage/v1/object/public/homenagem-fotos/Alunos/wiviani-simonaci.webp",
+    caricatureUrl: "https://tuwgtclsbuofzxuhgqmv.supabase.co/storage/v1/object/public/homenagem-fotos/Caricatura/wiviani_resultado.webp"
   });
 
   // 3 a 19. Fotos dos eventos, na ordem solicitada.
