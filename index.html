@@ -1665,7 +1665,7 @@ async saveMeta(metaPayload) {
     window.applyCloudMeta = function (data) {
       if (!data) return;
       if (data.editPassword) appState.editPassword = data.editPassword;
-      if (data.selectedMusic) appState.selectedMusic = data.selectedMusic;
+      if (data.selectedMusic) appState.selectedMusic = "custom";
       if (data.transitionEffect) appState.transitionEffect = data.transitionEffect;
       if (data.mainPhotoDataUrl !== undefined) appState.mainPhotoDataUrl = data.mainPhotoDataUrl;
       if (data.heroTitleHtml) appState.heroTitleHtml = data.heroTitleHtml;
@@ -1879,11 +1879,12 @@ function applySupabasePhotoUrls() {
         if (presentationState.musicMuted) return;
         const customPlayer = document.getElementById("customAudioPlayer");
 
-        if (appState.selectedMusic === "custom" && appState.customAudioDataUrl && customPlayer) {
-          this.stopSynth();
-          if (customPlayer.src !== appState.customAudioDataUrl) {
-            customPlayer.src = appState.customAudioDataUrl;
-          }
+        if (appState.selectedMusic === "custom" && customPlayer) {
+  this.stopSynth();
+  const musicUrl = "https://tuwgtclsbuofzxuhgqmv.supabase.co/storage/v1/object/public/homenagem-fotos/Musica/Amizade%20-%20Quatro%20Por%20Um.mp3";
+  if (customPlayer.src !== musicUrl) {
+        customPlayer.src = musicUrl;
+          }   
           customPlayer.volume = 0.45;
           customPlayer.play().catch(() => {
             document.getElementById("audioUnlockBanner")?.classList.remove("hidden");
@@ -3529,7 +3530,11 @@ function buildSlidesList() {
       } catch (err) {
         console.warn("Iniciando com estado padrão:", err);
       }
-
+      
+appState.selectedMusic = "custom";
+appState.customAudioDataUrl =
+  "https://tuwgtclsbuofzxuhgqmv.supabase.co/storage/v1/object/public/homenagem-fotos/Musica/Amizade%20-%20Quatro%20Por%20Um.mp3";
+appState.customAudioName = "Amizade - Quatro Por Um.mp3";
       const presMusic = document.getElementById("presentationMusicSelect");
       const editMusic = document.getElementById("editMusicSelect");
       const editTrans = document.getElementById("editTransitionSelect");
