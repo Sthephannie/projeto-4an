@@ -2440,48 +2440,307 @@ function applySupabasePhotoUrls() {
       `;
     }
 
-    function buildSlidesList() {
-      applySupabasePhotoUrls();
-      const slides = [];
+    /*
+  NO GITHUB, abra index.html e procure: function buildSlidesList() {
+  Substitua a função INTEIRA que já existe por esta função.
+  Ela termina logo antes de: function getTransitionClass(index) {
+  Não apague getTransitionClass e não crie uma segunda buildSlidesList.
+*/
+function buildSlidesList() {
+  applySupabasePhotoUrls();
+  const slides = [];
+  const baseFotos =
+    "https://tuwgtclsbuofzxuhgqmv.supabase.co/storage/v1/object/public/homenagem-fotos/";
 
-      slides.push({
-        type: "cover",
-        badge: "1. Foto Principal da Turma",
-        photoUrl: appState.mainPhotoDataUrl || SUPABASE_MAIN_PHOTO,
-        titleHtml: appState.heroTitleHtml,
-        message: appState.heroMessageText
-      });
-
-      sortStudentsAlphabetically();
-      appState.students.forEach((st, index) => {
-        slides.push({
-          type: "student",
-          badge: `2. Alunos em Ordem Alfabética (${index + 1} de ${appState.students.length})`,
-          name: st.name,
-          photoUrl: st.photoUrl || supabaseStudentImage("Alunos", st.name),
-          caricatureUrl: st.caricatureUrl || supabaseStudentImage("Caricatura", st.name, "_resultado")
-        });
-      });
-
-      appState.extraMedia.forEach((item, index) => {
-        slides.push({
-          type: item.type,
-          badge: `3. Momentos Especiais (${index + 1} de ${appState.extraMedia.length})`,
-          caption: item.caption || "Recordação do 4º Ano",
-          dataUrl: item.dataUrl
-        });
-      });
-
-      slides.push({
-        type: "closing",
-        badge: "4. Encerramento • Profª Wiviani",
-        imageUrl: appState.closingImageDataUrl || "",
-        title: appState.closingTitleText,
-        message: appState.closingMessageText
-      });
-
-      presentationState.slides = slides;
+  // Cada grupo contém o nome que aparecerá abaixo das fotos, a pasta
+  // EXATA no Supabase e os nomes dos arquivos enviados por você.
+  const eventos = [
+    {
+      numero: 3,
+      nome: "Carnaval",
+      pasta: "Carnaval",
+      arquivos: `img-20260213-wa0128(1)_resultado.webp`
+    },
+    {
+      numero: 4,
+      nome: "Eleição para representante",
+      pasta: "eleicao representante",
+      arquivos: `img-20260327-wa0062(1)_resultado.webp`
+    },
+    {
+      numero: 5,
+      nome: "São João",
+      pasta: "sao joao",
+      arquivos: `img-20260618-wa0151(1)_resultado.webp`
+    },
+    {
+      numero: 6,
+      nome: "Dia do Estudante",
+      pasta: "dia do estudante",
+      arquivos: `
+        img_20260813_122304_resultado.webp
+        img_20260813_132957_resultado.webp
+        img_20260813_133346_resultado.webp
+        img_20260813_134729_resultado.webp
+        img_20260813_135026_resultado.webp
+        img_20260813_135042_resultado.webp
+        img_20260813_151155_resultado.webp
+      `
+    },
+    {
+      numero: 7,
+      nome: "Destaques no Super Ensino",
+      pasta: "destaque super ensino",
+      arquivos: `
+        img_20260713_132701_resultado.webp
+        img_20260714_134801_resultado.webp
+        img_20260714_134919_resultado.webp
+      `
+    },
+    {
+      numero: 8,
+      nome: "Quando nosso amiguinho Hyago se machucou",
+      pasta: "quando nosso amiguinho hyago se machucou",
+      arquivos: `img-20260901-wa0067_resultado.webp`
+    },
+    {
+      numero: 9,
+      nome: "Desfile Cívico",
+      pasta: "Desfile civico",
+      arquivos: `
+        img-20260920-wa0029_resultado.webp
+        img-20260920-wa0067_resultado.webp
+        img_20261126_091859_resultado.webp
+      `
+    },
+    {
+      numero: 10,
+      nome: "Dia Internacional da luta PCD",
+      pasta: "10. Dia Internacional da luta PCD",
+      arquivos: `
+        dia-internaciona.webp
+        dia-internaciona_1.webp
+        img-20260401-wa0040_resultado.webp
+        img-20260401-wa0041_resultado.webp
+      `
+    },
+    {
+      numero: 11,
+      nome: "Axel dedicado às aulas de matemática",
+      pasta: "Axel dedicado",
+      arquivos: `img_20260924_164836_resultado.webp`
+    },
+    {
+      numero: 12,
+      nome: "Sala Google",
+      pasta: "Sala Google",
+      arquivos: `
+        img_20260925_164552_resultado.webp
+        img_20260925_164556_resultado.webp
+        img_20260925_164606_resultado.webp
+        img_20260925_164614_resultado.webp
+        img_20260925_164625_resultado.webp
+        img_20260925_164649_resultado.webp
+        img_20260925_164700_resultado.webp
+        img_20260925_164750_resultado.webp
+        img_20261027_162042_resultado.webp
+        img_20261027_162046_resultado.webp
+        img_20261027_162059_resultado.webp
+        img_20261027_162113_resultado.webp
+      `
+    },
+    {
+      numero: 13,
+      nome: "Dia da Criança",
+      pasta: "dia crianca",
+      arquivos: `
+        img_20261006_142020_resultado.webp
+        img_20261006_142136_resultado.webp
+        img_20261006_142617_resultado.webp
+        img_20261006_142925_resultado.webp
+        img_20261006_143007_resultado.webp
+        img_20261006_143229_resultado.webp
+        img_20261006_151944_resultado.webp
+        img_20261008_131920_resultado.webp
+        img_20261008_132016_resultado.webp
+        img_20261008_133453_resultado.webp
+        img_20261008_133559_resultado.webp
+        img_20261008_133631_resultado.webp
+        img_20261008_133732_resultado.webp
+        img_20261008_133822_resultado.webp
+        img_20261008_133937_resultado.webp
+        img_20261008_134030_resultado.webp
+        img_20261008_134113_resultado.webp
+        img_20261008_134243_resultado.webp
+        img_20261008_134312_resultado.webp
+        img_20261008_134706_resultado.webp
+        img_20261008_134814_resultado.webp
+        img_20261008_134936_resultado.webp
+        img_20261008_135029_resultado.webp
+        img_20261008_135239_resultado.webp
+        img_20261008_135609_resultado.webp
+        img_20261008_135748_resultado.webp
+        img_20261008_135832_resultado.webp
+        img_20261008_135926_resultado.webp
+        img_20261008_140011_resultado.webp
+        img_20261009_144839_resultado.webp
+        img_20261009_144945_resultado.webp
+      `
+    },
+    {
+      numero: 14,
+      nome: "Dia do Professor",
+      pasta: "dia do professor",
+      arquivos: `
+        img-20261015-wa0081_resultado.webp
+        img-20261015-wa0082_resultado.webp
+        img_20261027_213855_resultado.webp
+        img_20261027_213900_resultado.webp
+      `
+    },
+    {
+      numero: 15,
+      nome: "Quando Enzo foi a SP",
+      pasta: "Qd Enzo foi a SP",
+      arquivos: `
+        img_20261110_170703_resultado.webp
+        img_20261110_170756_resultado.webp
+      `
+    },
+    {
+      numero: 16,
+      nome: "Seminário de Geografia",
+      pasta: "Seminario de Geografia",
+      arquivos: `
+        img_20261116_134726_resultado.webp
+        img_20261116_134746_resultado.webp
+        img_20261116_135703_resultado.webp
+        img_20261116_140733_resultado.webp
+        img_20261116_141642_resultado.webp
+        img_20261116_142418_resultado.webp
+        img_20261116_143220_resultado.webp
+        img_20261116_143907_resultado.webp
+        img_20261116_144825_resultado.webp
+        img_20261116_145540_resultado.webp
+        img_20261116_150159_resultado.webp
+        img_20261116_150812_resultado.webp
+        img_20261116_152428_resultado.webp
+        img_20261116_160057_resultado.webp
+        img_20261116_161042_resultado.webp
+        img_20261116_161922_resultado.webp
+        img_20261116_162053_resultado.webp
+        img_20261116_162515_resultado.webp
+        img_20261116_162813_resultado.webp
+        img_20261116_163436_resultado.webp
+        img_20261116_164243_resultado.webp
+        img_20261116_164846_resultado.webp
+        img_20261116_165618_resultado.webp
+        img_20261116_170619_resultado.webp
+        img_20261116_171249_resultado.webp
+        img_20261117_132555_resultado.webp
+        img_20261117_145436_resultado.webp
+        img_20261117_145901_resultado.webp
+        img_20261117_145948_resultado.webp
+        img_20261123_143614_resultado.webp
+      `
+    },
+    {
+      numero: 17,
+      nome: "Aluno nota 10",
+      pasta: "Aluno nota 10",
+      arquivos: `
+        img-20261119-wa0020_resultado.webp
+        img_20261124_221113_resultado.webp
+      `
+    },
+    {
+      numero: 18,
+      nome: "OBEMEP- 2026",
+      pasta: "OBEMEP- 2026",
+      arquivos: `obemep-2026_resultado.webp`
+    },
+    {
+      numero: 19,
+      nome: "Encerramento",
+      pasta: "Encerramento",
+      arquivos: `
+        img_20261125_151633_resultado.webp
+        img_20261125_151853_resultado.webp
+        img_20261125_152343_resultado.webp
+      `
     }
+  ];
+
+  // 1. Capa: mantém o comportamento do arquivo anexado.
+  slides.push({
+    type: "cover",
+    badge: "1. Foto Principal da Turma",
+    photoUrl: appState.mainPhotoDataUrl || DEFAULT_MAIN_COVER,
+    titleHtml: appState.heroTitleHtml,
+    message: appState.heroMessageText
+  });
+
+  // 2. Alunos: mantém as fotos e caricaturas já cadastradas.
+  sortStudentsAlphabetically();
+  appState.students.forEach((st, index) => {
+    slides.push({
+      type: "student",
+      badge: `2. Alunos em Ordem Alfabética (${index + 1} de ${appState.students.length})`,
+      name: st.name,
+      photoUrl: st.photoUrl || createSvgPlaceholder(st.name, "", "#0284c7", "#1e3a8a", "📷"),
+      caricatureUrl: st.caricatureUrl || createSvgPlaceholder(st.name, "", "#7c3aed", "#312e81", "🎨")
+    });
+  });
+
+  // 3 a 19. Fotos dos eventos, na ordem solicitada.
+  const linksIncluidos = new Set();
+
+  eventos.forEach((evento) => {
+    const arquivos = evento.arquivos.trim().split(/\s+/);
+
+    arquivos.forEach((arquivo, index) => {
+      const url =
+        baseFotos +
+        encodeURIComponent(evento.pasta) +
+        "/" +
+        encodeURIComponent(arquivo);
+
+      linksIncluidos.add(url);
+
+      slides.push({
+        type: "image",
+        badge: `${evento.numero}. ${evento.nome} (${index + 1} de ${arquivos.length})`,
+        caption: `Evento: ${evento.nome}`,
+        dataUrl: url
+      });
+    });
+  });
+
+  // Mantém os itens extras que já tenham sido adicionados no editor,
+  // mas evita repetir uma foto caso o mesmo link já esteja na lista acima.
+  (appState.extraMedia || []).forEach((item) => {
+    if (!item.dataUrl || linksIncluidos.has(item.dataUrl)) return;
+
+    slides.push({
+      type: item.type,
+      badge: "Outras recordações",
+      caption: item.caption || "Recordação do 4º Ano",
+      dataUrl: item.dataUrl
+    });
+  });
+
+  // Cartão final da professora: continua sendo o último slide.
+  slides.push({
+    type: "closing",
+    badge: "Encerramento • Profª Wiviani",
+    imageUrl: appState.closingImageDataUrl || "",
+    title: appState.closingTitleText,
+    message: appState.closingMessageText
+  });
+
+  presentationState.slides = slides;
+}
+
 
     function getTransitionClass(index) {
       const eff = appState.transitionEffect || "variado";
